@@ -9,6 +9,15 @@ const navRevisao = [
   { to: '/formulas', label: 'Fórmulas', numero: '' },
 ]
 
+const navMono = [
+  { to: '/monofasico', label: 'Aprender do zero', numero: '' },
+  { to: '/monofasico/macetes', label: 'Macetes e casos', numero: '' },
+  { to: '/monofasico/p2', label: 'P2 resolvida', numero: '' },
+  { to: '/monofasico/questoes', label: 'Questões', numero: '' },
+  { to: '/monofasico/formulas', label: 'Fórmulas', numero: '' },
+  { to: '/monofasico/calculadora', label: 'Calculadora', numero: '' },
+]
+
 const navItems = [
   { to: '/motor-3d', label: 'Explorador 3D', numero: '' },
   { to: '/introducao', label: 'Introdução', numero: '3.1' },
@@ -33,7 +42,7 @@ function NavGroup({ titulo, itens, onNavigate }: { titulo: string; itens: typeof
           <NavLink
             key={item.to}
             to={item.to}
-            end={item.to === '/'}
+            end={item.to === '/' || item.to === '/monofasico'}
             onClick={onNavigate}
             className={({ isActive }) =>
               `flex items-center justify-between px-3 py-2 rounded text-sm transition-colors ${
@@ -53,7 +62,8 @@ function NavGroup({ titulo, itens, onNavigate }: { titulo: string; itens: typeof
 function NavList({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <nav className="flex flex-col gap-5">
-      <NavGroup titulo="Para a prova" itens={navRevisao} onNavigate={onNavigate} />
+      <NavGroup titulo="Monofásico · prova hoje" itens={navMono} onNavigate={onNavigate} />
+      <NavGroup titulo="Trifásico · revisão" itens={navRevisao} onNavigate={onNavigate} />
       <NavGroup titulo="Capítulo III" itens={navItems} onNavigate={onNavigate} />
     </nav>
   )

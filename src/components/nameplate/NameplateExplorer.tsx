@@ -8,6 +8,15 @@ const MOTORES: { key: Motor; label: string }[] = [
   { key: 'motor100', label: 'Motor de 100 cv' },
 ]
 
+const PAGINA = '/placas-apostila.png'
+const PAGINA_W = 893
+
+// Posição de cada placa na página, em pixels da página com 893 de largura.
+const FOTOS: Record<Motor, { x: number; y: number; w: number; h: number }> = {
+  motor1: { x: 215, y: 188, w: 435, h: 302 },
+  motor100: { x: 130, y: 895, w: 602, h: 225 },
+}
+
 export function NameplateExplorer() {
   const [active, setActive] = useState(12)
   const [motor, setMotor] = useState<Motor>('motor100')
@@ -31,6 +40,36 @@ export function NameplateExplorer() {
           </button>
         ))}
       </div>
+
+      <figure className="mb-4">
+        {/* Uma só imagem (a página da apostila): cada placa é recortada por CSS. */}
+        {/* No celular a placa mantém largura legível e rola para o lado. */}
+        <div className="overflow-x-auto rounded">
+          <div
+            className="relative overflow-hidden rounded bg-white border border-line/40 min-w-[640px]"
+            style={{ aspectRatio: `${FOTOS[motor].w} / ${FOTOS[motor].h}` }}
+          >
+            <img
+              data-placa="foto"
+              src={PAGINA}
+              alt={`Foto da placa do ${MOTORES.find((m) => m.key === motor)!.label.toLowerCase()}, página 48 da apostila`}
+              className="absolute max-w-none"
+              style={{
+                width: `${(PAGINA_W / FOTOS[motor].w) * 100}%`,
+                left: `${(-FOTOS[motor].x / FOTOS[motor].w) * 100}%`,
+                top: `${(-FOTOS[motor].y / FOTOS[motor].h) * 100}%`,
+              }}
+            />
+          </div>
+        </div>
+        <figcaption className="text-muted text-xs font-mono mt-2">
+          Placa WEG da apostila (Tabela 3.38). No celular, arraste a placa para o lado.{' '}
+          {motor === 'motor1' && 'Nesta placa, as setas 26, 27 e 28 são Ip/In, categoria e corrente no FS (veja o aviso abaixo). '}
+          <a href={PAGINA} target="_blank" rel="noreferrer" className="text-line underline">
+            Ampliar a página inteira
+          </a>
+        </figcaption>
+      </figure>
 
       <div className="border-2 border-line/50 rounded bg-bg p-4 mb-4">
         <div className="text-center font-mono text-xs text-muted uppercase tracking-widest mb-3">
