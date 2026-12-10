@@ -9,6 +9,16 @@ const navRevisao = [
   { to: '/formulas', label: 'Fórmulas', numero: '' },
 ]
 
+const navCC = [
+  { to: '/motor-cc', label: 'Aprender do zero', numero: '' },
+  { to: '/motor-cc/extra', label: 'Questão extra (vídeos)', numero: '' },
+  { to: '/motor-cc/exercicios', label: 'Exercícios do professor', numero: '' },
+  { to: '/motor-cc/macetes', label: 'Macetes e casos', numero: '' },
+  { to: '/motor-cc/questoes', label: 'Questões', numero: '' },
+  { to: '/motor-cc/formulas', label: 'Fórmulas', numero: '' },
+  { to: '/motor-cc/calculadora', label: 'Calculadora', numero: '' },
+]
+
 const navMono = [
   { to: '/monofasico', label: 'Aprender do zero', numero: '' },
   { to: '/monofasico/macetes', label: 'Macetes e casos', numero: '' },
@@ -42,7 +52,7 @@ function NavGroup({ titulo, itens, onNavigate }: { titulo: string; itens: typeof
           <NavLink
             key={item.to}
             to={item.to}
-            end={item.to === '/' || item.to === '/monofasico'}
+            end={item.to === '/' || item.to === '/monofasico' || item.to === '/motor-cc'}
             onClick={onNavigate}
             className={({ isActive }) =>
               `flex items-center justify-between px-3 py-2 rounded text-sm transition-colors ${
@@ -62,7 +72,8 @@ function NavGroup({ titulo, itens, onNavigate }: { titulo: string; itens: typeof
 function NavList({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <nav className="flex flex-col gap-5">
-      <NavGroup titulo="Monofásico · prova hoje" itens={navMono} onNavigate={onNavigate} />
+      <NavGroup titulo="Máquina CC · prova hoje" itens={navCC} onNavigate={onNavigate} />
+      <NavGroup titulo="Monofásico · revisão" itens={navMono} onNavigate={onNavigate} />
       <NavGroup titulo="Trifásico · revisão" itens={navRevisao} onNavigate={onNavigate} />
       <NavGroup titulo="Capítulo III" itens={navItems} onNavigate={onNavigate} />
     </nav>

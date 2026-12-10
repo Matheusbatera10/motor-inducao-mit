@@ -17,6 +17,7 @@ import { Ambiente } from './pages/Ambiente'
 import { Ligacoes } from './pages/Ligacoes'
 import { PlacaIdentificacao } from './pages/PlacaIdentificacao'
 import { Monofasico } from './pages/Monofasico'
+import { MotorCC } from './pages/MotorCC'
 
 // O Three.js pesa quase todo o bundle: só carrega quando a tela 3D é aberta.
 const Motor3D = lazy(() => import('./pages/Motor3D').then((m) => ({ default: m.Motor3D })))
@@ -49,6 +50,8 @@ export default function App() {
           <Route path="/ambiente" element={<Ambiente />} />
           <Route path="/ligacoes" element={<Ligacoes />} />
           <Route path="/placa-identificacao" element={<PlacaIdentificacao />} />
+          <Route path="/motor-cc" element={<MotorCC />} />
+          <Route path="/motor-cc/:aba" element={<MotorCC />} />
           <Route path="/monofasico" element={<Monofasico />} />
           <Route path="/monofasico/:aba" element={<Monofasico />} />
           <Route path="/exercicios" element={<Navigate to="/questoes?tipo=calculo" replace />} />
